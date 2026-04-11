@@ -30,45 +30,49 @@ export function HomeScreen({ type, items, onItemClick }: HomeScreenProps) {
   return (
     <div className="flex flex-1 flex-col overflow-hidden bg-background">
       {/* Header */}
-      <div className="shrink-0 bg-card px-4 pb-3 pt-2 shadow-sm">
-        <h1 className="mb-3 text-lg font-bold text-foreground">
+      <div className="shrink-0 bg-card px-4 pb-3 pt-4 shadow-sm lg:px-6">
+        <h1 className="mb-3 text-lg font-bold text-foreground lg:text-xl">
           {type === "give" ? "譲ります" : "探しています"}
         </h1>
-        
-        <SearchBar
-          value={searchQuery}
-          onChange={setSearchQuery}
-          placeholder="キーワードで検索"
-        />
-        
-        <FilterChipGroup className="mt-3">
-          <FilterChip
-            label={selectedCategory || "カテゴリ"}
-            hasValue={!!selectedCategory && selectedCategory !== "すべて"}
-            onSelect={() => setSelectedCategory(categories[1])}
-            onClear={() => setSelectedCategory(null)}
+
+        <div className="mx-auto max-w-2xl">
+          <SearchBar
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="キーワードで検索"
           />
-          <FilterChip
-            label={selectedCondition || "状態"}
-            hasValue={!!selectedCondition && selectedCondition !== "すべて"}
-            onSelect={() => setSelectedCondition(conditions[1])}
-            onClear={() => setSelectedCondition(null)}
-          />
-        </FilterChipGroup>
+
+          <FilterChipGroup className="mt-3">
+            <FilterChip
+              label={selectedCategory || "カテゴリ"}
+              hasValue={!!selectedCategory && selectedCategory !== "すべて"}
+              onSelect={() => setSelectedCategory(categories[1])}
+              onClear={() => setSelectedCategory(null)}
+            />
+            <FilterChip
+              label={selectedCondition || "状態"}
+              hasValue={!!selectedCondition && selectedCondition !== "すべて"}
+              onSelect={() => setSelectedCondition(conditions[1])}
+              onClear={() => setSelectedCondition(null)}
+            />
+          </FilterChipGroup>
+        </div>
       </div>
-      
+
       {/* Items List */}
-      <div className="flex-1 overflow-y-auto px-4 py-3">
+      <div className="flex-1 overflow-y-auto px-4 py-3 lg:px-6">
         {filteredItems.length > 0 ? (
-          <div className="space-y-3">
-            {filteredItems.map((item) => (
-              <ItemCard
-                key={item.id}
-                item={item}
-                type={type}
-                onClick={() => onItemClick(item)}
-              />
-            ))}
+          <div className="mx-auto max-w-4xl">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {filteredItems.map((item) => (
+                <ItemCard
+                  key={item.id}
+                  item={item}
+                  type={type}
+                  onClick={() => onItemClick(item)}
+                />
+              ))}
+            </div>
           </div>
         ) : (
           <EmptyState
