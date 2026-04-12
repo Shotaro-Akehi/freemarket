@@ -4,6 +4,7 @@ import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { MapPin } from "lucide-react"
+import { useI18n } from "@/lib/i18n"
 
 export type ItemStatus = "公開中" | "交渉中" | "完了"
 export type ItemCondition = "新品同様" | "使用感あり" | "ジャンク"
@@ -20,8 +21,7 @@ export interface ItemData {
   purpose?: string
   createdAt: string
   user: {
-    name: string
-    department: string
+    nickname: string
   }
 }
 
@@ -29,6 +29,12 @@ interface ItemCardProps {
   item: ItemData
   onClick?: () => void
   type?: "give" | "want"
+}
+
+const statusI18nMap: Record<ItemStatus, string> = {
+  "公開中": "status.active",
+  "交渉中": "status.negotiating",
+  "完了": "status.completed",
 }
 
 export function ItemCard({ item, onClick, type = "give" }: ItemCardProps) {
@@ -60,9 +66,12 @@ export function ItemCard({ item, onClick, type = "give" }: ItemCardProps) {
             <span className="text-xs text-muted-foreground">{item.condition}</span>
           </div>
         </div>
-        <div className="flex items-center gap-1 text-muted-foreground">
-          <MapPin className="h-3 w-3" />
-          <span className="text-xs">{item.location}</span>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1 text-muted-foreground">
+            <MapPin className="h-3 w-3" />
+            <span className="text-xs">{item.location}</span>
+          </div>
+          <span className="text-xs text-muted-foreground">{item.user.nickname}</span>
         </div>
       </div>
     </button>
@@ -70,6 +79,9 @@ export function ItemCard({ item, onClick, type = "give" }: ItemCardProps) {
 }
 
 export function StatusBadge({ status }: { status: ItemStatus }) {
+  const { t } = useI18n()
+  const label = t(statusI18nMap[status])
+
   return (
     <Badge
       className={cn(
@@ -79,7 +91,7 @@ export function StatusBadge({ status }: { status: ItemStatus }) {
         status === "完了" && "bg-muted text-muted-foreground hover:bg-muted"
       )}
     >
-      {status}
+      {label}
     </Badge>
   )
 }

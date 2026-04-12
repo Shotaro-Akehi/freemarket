@@ -12,7 +12,7 @@ export const mockGiveItems: ItemData[] = [
     imageUrl: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400&h=400&fit=crop",
     description: "2年間使用したIKEAのデスクです。多少の傷がありますが、まだまだ使えます。サイズは120cm×60cmです。",
     createdAt: "2024-01-15",
-    user: { name: "田中 花子", department: "文学部 日本文学科" },
+    user: { nickname: "はなこ" },
   },
   {
     id: "2",
@@ -24,7 +24,7 @@ export const mockGiveItems: ItemData[] = [
     imageUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop",
     description: "授業で使用した教科書です。書き込みはありません。",
     createdAt: "2024-01-14",
-    user: { name: "佐藤 一郎", department: "工学部 情報工学科" },
+    user: { nickname: "いちろう" },
   },
   {
     id: "3",
@@ -36,7 +36,7 @@ export const mockGiveItems: ItemData[] = [
     imageUrl: "https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=400&h=400&fit=crop",
     description: "一人暮らし用に使っていた電子レンジです。問題なく動作します。",
     createdAt: "2024-01-10",
-    user: { name: "鈴木 美咲", department: "経済学部 経済学科" },
+    user: { nickname: "みさき" },
   },
   {
     id: "4",
@@ -48,7 +48,7 @@ export const mockGiveItems: ItemData[] = [
     imageUrl: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop",
     description: "サイズが合わなかったため出品します。タグ付きの新品です。",
     createdAt: "2024-01-13",
-    user: { name: "山本 健太", department: "理学部 物理学科" },
+    user: { nickname: "けんた" },
   },
 ]
 
@@ -63,7 +63,7 @@ export const mockWantItems: ItemData[] = [
     imageUrl: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=400&h=400&fit=crop",
     purpose: "テニスサークルに入ったのですが、ラケットを持っていません。中古で構いませんので、譲っていただける方を探しています。",
     createdAt: "2024-01-15",
-    user: { name: "高橋 愛", department: "教育学部 体育学科" },
+    user: { nickname: "あい" },
   },
   {
     id: "w2",
@@ -75,14 +75,14 @@ export const mockWantItems: ItemData[] = [
     imageUrl: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=400&fit=crop",
     purpose: "来学期から統計学の授業が始まるのですが、教科書が高くて困っています。古いエディションでも構いません。",
     createdAt: "2024-01-14",
-    user: { name: "小林 裕太", department: "経済学部 経営学科" },
+    user: { nickname: "ゆうた" },
   },
 ]
 
 export const mockChats: ChatRoom[] = [
   {
     id: "c1",
-    otherUser: { name: "田中 花子" },
+    otherUser: { nickname: "はなこ" },
     item: {
       id: "1",
       title: "IKEAデスク（白・120cm）",
@@ -95,7 +95,7 @@ export const mockChats: ChatRoom[] = [
   },
   {
     id: "c2",
-    otherUser: { name: "佐藤 一郎" },
+    otherUser: { nickname: "いちろう" },
     item: {
       id: "2",
       title: "プログラミング入門 第3版",

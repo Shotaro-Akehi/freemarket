@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { useI18n } from "@/lib/i18n"
 
 interface ChatBubbleProps {
   message: string
@@ -15,6 +16,8 @@ export function ChatBubble({
   isSent,
   isRead,
 }: ChatBubbleProps) {
+  const { t } = useI18n()
+
   return (
     <div
       className={cn(
@@ -35,7 +38,7 @@ export function ChatBubble({
       <div className="flex items-center gap-1 px-1">
         <span className="text-[11px] text-muted-foreground">{timestamp}</span>
         {isSent && isRead && (
-          <span className="text-[11px] text-primary">既読</span>
+          <span className="text-[11px] text-primary">{t("chat.read")}</span>
         )}
       </div>
     </div>

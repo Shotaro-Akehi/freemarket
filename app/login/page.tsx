@@ -23,8 +23,8 @@ export default function LoginPage() {
   if (mode === "register") {
     return (
       <RegisterScreen
-        onRegister={async (name, email, department, password) => {
-          const result = await register(name, email, department, password)
+        onRegister={async (nickname, name, email, department, password) => {
+          const result = await register(nickname, name, email, department, password)
           if (result.success) {
             router.push("/terms")
           }

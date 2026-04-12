@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils"
 import { Package, MessageCircle, Search, FileQuestion } from "lucide-react"
+import { useI18n } from "@/lib/i18n"
 
 type EmptyStateType = "no-items" | "no-search" | "no-chats" | "default"
 
@@ -12,27 +13,18 @@ interface EmptyStateProps {
   className?: string
 }
 
-const defaultContent: Record<EmptyStateType, { title: string; description: string; icon: typeof Package }> = {
-  "no-items": {
-    title: "投稿がありません",
-    description: "まだ投稿がありません。\n最初の投稿をしてみましょう！",
-    icon: Package,
-  },
-  "no-search": {
-    title: "検索結果がありません",
-    description: "別のキーワードや\nフィルターを試してみてください",
-    icon: Search,
-  },
-  "no-chats": {
-    title: "チャットがありません",
-    description: "アイテムに問い合わせると\nここにチャットが表示されます",
-    icon: MessageCircle,
-  },
-  default: {
-    title: "データがありません",
-    description: "表示するデータがありません",
-    icon: FileQuestion,
-  },
+const iconMap: Record<EmptyStateType, typeof Package> = {
+  "no-items": Package,
+  "no-search": Search,
+  "no-chats": MessageCircle,
+  default: FileQuestion,
+}
+
+const i18nKeys: Record<EmptyStateType, { title: string; desc: string }> = {
+  "no-items": { title: "empty.noItems", desc: "empty.noItems.desc" },
+  "no-search": { title: "empty.noSearch", desc: "empty.noSearch.desc" },
+  "no-chats": { title: "empty.noChats", desc: "empty.noChats.desc" },
+  default: { title: "empty.noData", desc: "empty.noData.desc" },
 }
 
 export function EmptyState({
@@ -41,8 +33,9 @@ export function EmptyState({
   description,
   className,
 }: EmptyStateProps) {
-  const content = defaultContent[type]
-  const Icon = content.icon
+  const { t } = useI18n()
+  const Icon = iconMap[type]
+  const keys = i18nKeys[type]
 
   return (
     <div
@@ -56,10 +49,10 @@ export function EmptyState({
       </div>
       <div className="space-y-1">
         <h3 className="text-base font-semibold text-foreground">
-          {title || content.title}
+          {title || t(keys.title)}
         </h3>
         <p className="whitespace-pre-line text-sm text-muted-foreground">
-          {description || content.description}
+          {description || t(keys.desc)}
         </p>
       </div>
     </div>
